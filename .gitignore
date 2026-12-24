@@ -1,0 +1,30 @@
+# Compilación y binarios (CMake / pico-sdk)
+build/
+Build/
+cmake-build-*/
+*.uf2
+*.elf
+*.bin
+*.hex
+*.map
+*.dis
+
+# IDEs, temporales de editor y bloqueos de LibreOffice
+.idea/
+.vscode/
+.~lock.*#
+*.swp
+
+# Temporales de KiCad (por si agregas esquemáticos después)
+*-backups/
+*.kicad_prl
+*.lck
+fp-info-cache
+
+#GEMINI
+GEMINI.md
+
+# Historial local (KiCad / editores)
+.history/
+
+Documentacion/
