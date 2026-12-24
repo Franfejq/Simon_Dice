@@ -30,7 +30,7 @@ int main() {
         {
             for ( j = 0; j < 128; j++)
             {
-                oled.set_pixel(j, i);
+                oled.set_pixel(j, i, true);
             }
 
             oled.draw(); // 32 envíos (~0.38 s total) en vez de 4,096 (~48 s)

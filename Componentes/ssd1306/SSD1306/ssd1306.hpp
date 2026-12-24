@@ -13,7 +13,7 @@ public:
     void send_cmd(const uint8_t* cmds, size_t len);
     void draw();
     void clear();
-    void set_pixel(int x, int y);
+    void set_pixel(int x, int y, bool on);
 
 private:
     static constexpr uint8_t MAX_WIDTH = 128;

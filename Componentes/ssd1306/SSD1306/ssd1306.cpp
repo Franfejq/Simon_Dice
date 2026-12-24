@@ -93,7 +93,7 @@ void SSD1306::clear()
     draw();
 }
 
-void SSD1306::set_pixel(int x, int y) 
+void SSD1306::set_pixel(int x, int y, bool on) 
 {
     if (x < 0 || x >= width_ || y < 0 || y >= height_) 
     {
@@ -102,6 +102,17 @@ void SSD1306::set_pixel(int x, int y)
     int page  = y / 8;
     int index = x + (page * width_);
     int bit   = y % 8;
+    uint8_t mask = static_cast<uint8_t>(1 << bit);
 
-    buffer_[index + 1] |= static_cast<uint8_t>(1 << bit);
+    //buffer_[index + 1] |= static_cast<uint8_t>(1 << bit);
+
+    if (on)
+    {
+        buffer_[index + 1] |= mask;
+    }
+    else
+    {
+        buffer_[index + 1] &= ~mask;
+    }
+    
 }
