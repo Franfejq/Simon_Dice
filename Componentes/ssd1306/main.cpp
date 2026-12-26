@@ -17,25 +17,17 @@ int main() {
     gpio_set_function(I2C_SCL, GPIO_FUNC_I2C);
     gpio_pull_up(I2C_SDA);
     gpio_pull_up(I2C_SCL);
-
+ 
     int i = 0, j = 0;
     // static: guarda el objeto (~1 KB) en RAM general y no satura la pila de 2 KB de la Pico
     static SSD1306 oled(I2C_PORT, 0x3C, 128, 32);
 
     oled.init();
-
+    oled.write_string(0,0, "HOLA DANNA");
+    oled.draw();
     while (true) 
     {
-        for ( i = 0; i < 32; i++)
-        {
-            for ( j = 0; j < 128; j++)
-            {
-                oled.set_pixel(j, i, true);
-            }
-
-            oled.draw(); // 32 envíos (~0.38 s total) en vez de 4,096 (~48 s)
-            sleep_ms(20); // Aquí sí ya notas el retardo
-        }
-        oled.clear();
+        
+        
     }
 }

@@ -14,8 +14,11 @@ public:
     void draw();
     void clear();
     void set_pixel(int x, int y, bool on);
+    void write_char(int16_t x, int16_t y, uint8_t ch);
+    void write_string(int16_t x, int16_t y, const char* str);
 
 private:
+    static int get_text_index(uint8_t ch);
     static constexpr uint8_t MAX_WIDTH = 128;
     static constexpr uint8_t MAX_HEIGHT = 64;
     static constexpr size_t  MAX_BUFFER = MAX_WIDTH * (MAX_HEIGHT / 8); //1024 Bytes
@@ -28,25 +31,31 @@ private:
 
     enum class Cmd : uint8_t 
     {
-        DisplayOff         = 0xAE,
-        DisplayOn          = 0xAF,
-        SetMuxRatio        = 0xA8,
-        SetDisplayOffset   = 0xD3,
-        SetStartLine       = 0x40,
-        SetSegRemap        = 0xA1,
-        SetComScanDec      = 0xC8,
-        SetComPins         = 0xDA,
-        SetContrast        = 0x81,
-        DisplayAllOnResume = 0xA4,
-        NormalDisplay      = 0xA6,
-        SetClockDiv        = 0xD5,
-        SetPrecharge       = 0xD9,
-        SetVcomDeselect    = 0xDB,
-        SetMemoryMode      = 0x20,
-        SetColAddr         = 0x21,
-        SetPageAddr        = 0x22,
-        DeactivateScroll   = 0x2E,
-        ChargePump         = 0x8D,
+        SetMemoryMode       = 0x20,
+        SetColAddr          = 0x21,
+        SetPageAddr         = 0x22,
+        SetHorizontalScroll = 0x26,
+        SetScroll           = 0x2E,
+        SetDisplayStartLine = 0x40,
+        SetContrast         = 0x81,
+        SetChargePump       = 0x8D,
+        SetSegmentRemap     = 0xA0,
+        SetEntireOn         = 0xA4,
+        SetAllOn            = 0xA5,
+        SetNormalDisplay    = 0xA6,
+        SetInvertDisplay    = 0xA7,
+        SetMuxRatio         = 0xA8,
+        SetDisplayOff       = 0xAE,
+        SetComOutDir        = 0xC0,
+        SetDisplayOffset    = 0xD3,
+        SetDisplayClockDiv  = 0xD5,
+        SetPrecharge        = 0xD9,
+        SetComPinsCfg       = 0xDA,
+        SetVcomDeselect     = 0xDB,
+
+        SetDisplayOn           = 0xAF,
+        SetSegRemap         = 0xA1,
+        SetComScanDec       = 0xC8,
     };
 
     i2c_inst_t* i2c_;

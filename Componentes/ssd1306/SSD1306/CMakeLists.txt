@@ -1,5 +1,6 @@
 add_library(SSD1306 STATIC 
 	ssd1306.hpp
+	ssd1306_text.hpp
 	ssd1306.cpp)
 
 target_include_directories(SSD1306 PUBLIC 
