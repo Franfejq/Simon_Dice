@@ -36,6 +36,7 @@ pico_sdk_init()
 # Add executable. Default name is the project name, version 0.1
 
 add_executable(Mechanical_Keyobard Mechanical_Keyobard.cpp )
+add_subdirectory(MECHANICAL_BUTTON)
 
 pico_set_program_name(Mechanical_Keyobard "Mechanical_Keyobard")
 pico_set_program_version(Mechanical_Keyobard "0.1")
@@ -52,6 +53,11 @@ target_link_libraries(Mechanical_Keyobard
 target_include_directories(Mechanical_Keyobard PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}
 )
+
+target_link_libraries(Mechanical_Keyobard
+    hardware_gpio
+    MECHANICAL_BUTTON
+    )
 
 pico_add_extra_outputs(Mechanical_Keyobard)
 
