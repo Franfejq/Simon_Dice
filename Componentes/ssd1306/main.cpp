@@ -18,7 +18,6 @@ int main() {
     gpio_pull_up(I2C_SDA);
     gpio_pull_up(I2C_SCL);
  
-    int i = 0, j = 0;
     // static: guarda el objeto (~1 KB) en RAM general y no satura la pila de 2 KB de la Pico
     static SSD1306 oled(I2C_PORT, 0x3C, 128, 32);
 
