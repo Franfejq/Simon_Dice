@@ -36,6 +36,7 @@ pico_sdk_init()
 # Add executable. Default name is the project name, version 0.1
 
 add_executable(pwm_led pwm_led.cpp )
+add_subdirectory(LED)
 
 pico_set_program_name(pwm_led "pwm_led")
 pico_set_program_version(pwm_led "0.1")
@@ -53,6 +54,9 @@ target_link_libraries(pwm_led
 target_include_directories(pwm_led PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}
 )
+
+target_link_libraries(pwm_led
+    LED)
 
 pico_add_extra_outputs(pwm_led)
 
